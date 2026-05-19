@@ -1,0 +1,306 @@
+/* style.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Background Glow */
+.background-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+}
+
+.circle-1 {
+  width: 300px;
+  height: 300px;
+  background: #ff6ec7;
+  top: -80px;
+  left: -80px;
+}
+
+.circle-2 {
+  width: 300px;
+  height: 300px;
+  background: #00f2fe;
+  bottom: -100px;
+  right: -100px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 700px;
+  z-index: 1;
+}
+
+/* Glass Card */
+.todo-card {
+  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  padding: 35px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.6s ease;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: #f1f1f1;
+  font-size: 1rem;
+}
+
+/* Form */
+.task-form {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.task-form input {
+  flex: 1;
+  padding: 15px 18px;
+  border: none;
+  border-radius: 14px;
+  outline: none;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+.task-form input::placeholder {
+  color: rgba(255,255,255,0.8);
+}
+
+.add-btn {
+  border: none;
+  padding: 15px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #00f260, #0575e6);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Error */
+.error-message {
+  color: #f75353;
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.12);
+  padding: 18px;
+  border-radius: 18px;
+  text-align: center;
+  color: white;
+}
+
+.stat-box span {
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: block;
+}
+
+.stat-box p {
+  margin-top: 5px;
+  font-size: 0.95rem;
+}
+
+/* Task List */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Task Item */
+.task-item {
+  background: rgba(255,255,255,0.12);
+  padding: 18px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: slideUp 0.3s ease;
+  transition: 0.3s;
+}
+
+.task-item:hover {
+  transform: translateY(-3px);
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+}
+
+.task-left input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #00f260;
+  cursor: pointer;
+}
+
+.task-text {
+  color: white;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Buttons */
+.task-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  color: white;
+  font-size: 1rem;
+}
+
+.edit-btn {
+  background: #ffb703;
+}
+
+.delete-btn {
+  background: #ef233c;
+}
+
+.action-btn:hover {
+  transform: scale(1.08);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+  .todo-card {
+    padding: 25px;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .task-form {
+    flex-direction: column;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .task-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .todo-card {
+    padding: 20px;
+  }
+
+  .header h1 {
+    font-size: 1.7rem;
+  }
+
+  .task-text {
+    font-size: 0.92rem;
+  }
+}
